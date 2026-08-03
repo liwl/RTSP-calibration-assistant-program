@@ -73,7 +73,26 @@ python validate_calibration.py --input screenshots/A001/ --pattern-size 9x6
 
 ## 构建
 
-详见 [BUILD.md](BUILD.md)，使用 PyInstaller 打包为单文件 exe。
+详见 [BUILD.md](BUILD.md)。
+
+### 快速打包
+
+```bash
+# 安装 PyInstaller
+pip install pyinstaller
+
+# 打包（Windows PowerShell）
+python -m PyInstaller --noconsole --onefile --name "相机标定辅助工具" `
+  --hidden-import pythoncom `
+  --hidden-import win32com `
+  --hidden-import win32com.client `
+  --hidden-import win32com.server `
+  --hidden-import win32com.shell `
+  --add-data "ffmpeg;ffmpeg" `
+  main.py
+```
+
+产物位于 `dist/相机标定辅助工具.exe`，约 165MB。
 
 ## 技术细节
 
